@@ -1,0 +1,8 @@
+All TESTS PASSED
+All TESTS PASSED
+All TESTS PASSED
+before cyclic_a
+before cyclic_b
+after  cyclic_b
+after  cyclic_a
+All TESTS PASSED

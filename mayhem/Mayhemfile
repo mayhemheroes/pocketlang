@@ -1,0 +1,15 @@
+project: pocketlang
+target: pocket
+
+# In-process libFuzzer harness (mayhem/fuzz_pocket.c), built with ASan+UBSan + -fsanitize=fuzzer by
+# mayhem/build.sh. Each input is handed to pkRunString() — the same lex/compile/VM path the CLI
+# drives — on a fresh VM. libFuzzer (source-instrumented coverage) replaces the old `pocket @@`
+# file-input target, which recorded 0 edges under Mayhem's binary-only tracer. Target NAME `pocket`
+# is preserved so the run history isn't orphaned.
+cmds:
+  - cmd: /mayhem/pocket
+    libfuzzer: true
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pocket/testsuite
